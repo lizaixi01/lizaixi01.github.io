@@ -5,8 +5,8 @@
     "url": "https://github.com/lizaixi01/AgentCAD",
     "tech": "Python · MCP · ezdxf · FreeCAD",
     "status": "本地 CAD 运行时 · 提供安装器",
-    "description": "让 Agent 创建、修改与校验二维工程图和参数化三维零件，保留可撤销的变更记录。",
-    "focus": "原子操作 · 独立校验 · 历史回滚 · 实时查看",
+    "description": "面向 Claude Code、Codex 的 CAD 运行时：Agent 经 MCP 创建、修改、校验并导出二维工程图与参数化三维零件，变更可撤销。",
+    "focus": "71 个带 JSON Schema 的原子操作 · 事务化编辑与跨 session 撤销 · 独立校验 · 9 个开源 CAD MCP 横评第一",
     "boundary": "DWG 依赖本机 AutoCAD；3D 当前为单实体零件，不支持装配或自动出二维图，出图与制造要求仍需人工复核。",
     "downloadUrl": "https://github.com/lizaixi01/AgentCAD/releases/latest",
     "group": "工程项目",
@@ -24,6 +24,18 @@
     "downloadUrl": "https://github.com/lizaixi01/Mini-Agent/releases/latest",
     "group": "工程项目",
     "updated": "2026-11-01"
+  },
+  {
+    "id": "RSI-Math",
+    "name": "RSI Math",
+    "url": "https://github.com/dabuliudi/RSI-Math",
+    "tech": "Lean 4 · Mathlib · Agent",
+    "status": "核心开发者 · 开源仓库",
+    "description": "Agent 生成 Lean 4 形式化证明并交给 kernel 验证，未证出的目标分解为引理 DAG 继续求证。",
+    "focus": "定理库收录 1,124 条定理（1,007 条证明、117 条证伪）与 160 条定义，全库可由 Lean kernel 重放 · 以 sorry 骨架分解目标，子引理并行求证、跨分支复用 · 解出 Formal Conjectures 研究级猜想 8/17 · miniF2F 234/243 · 对 25 篇论文 199 条命题做双人独立 autoformalization 审计",
+    "boundary": "形式化只能证明 Lean 陈述成立，陈述是否忠实于原文仍需人工复核；研究级猜想的解出数量来自项目内的测评记录。",
+    "group": "工程项目",
+    "updated": "2026-12-04"
   },
   {
     "id": "Legion",

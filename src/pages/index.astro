@@ -88,6 +88,15 @@ const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data
           date={`预计毕业：${site.graduation}`}
         />
       </Section>
+      <Section title='Honors'>
+        {
+          [...site.honors, ...site.papers].map((item) => (
+            <p class='text-muted-foreground'>
+              {item.title} · <span class='font-medium text-foreground'>{item.result}</span>
+            </p>
+          ))
+        }
+      </Section>
       <Section title='Skills'>
         <SkillLayout
           title='Languages'
@@ -98,8 +107,16 @@ const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data
           skills={['Node.js', 'Electron', 'FastAPI', 'FreeCAD', 'Unreal Engine', 'VS Code', 'Git']}
         />
         <SkillLayout
+          title='AI Tools'
+          skills={['Claude Code', 'Codex', 'Antigravity', 'Grok Bot']}
+        />
+        <SkillLayout
+          title='Workflow'
+          skills={['/goal', 'Code Review', 'Agentic Workflow', 'Swarm', 'Benchmark']}
+        />
+        <SkillLayout
           title='AI & Agent'
-          skills={['Agent Harness', 'Multi-Agent', 'MCP', 'Context', 'Memory', 'Verification']}
+          skills={['Agent Harness', 'Multi-Agent', 'MCP', 'Lean 4', 'Context', 'Memory']}
         />
       </Section>
       <Section title='Contact'>

@@ -7,8 +7,11 @@ const headings = [
   { depth: 2, slug: 'about-me', text: 'About Me' },
   { depth: 2, slug: 'building', text: 'What I’m Building' },
   { depth: 3, slug: 'agentcad', text: 'AgentCAD' },
+  { depth: 3, slug: 'rsi-math', text: 'RSI Math' },
   { depth: 3, slug: 'mini-agent', text: 'Mini-Agent' },
   { depth: 2, slug: 'internship', text: 'Experience' },
+  { depth: 2, slug: 'workflow', text: 'How I Work with AI' },
+  { depth: 2, slug: 'honors', text: 'Honors & Papers' },
   { depth: 2, slug: 'education', text: 'Education' },
   { depth: 2, slug: 'about-blog', text: 'About Blog' }
 ]
@@ -33,9 +36,32 @@ const headings = [
     我在开发 <a href='/projects/AgentCAD/'>AgentCAD</a>，让 Agent
     通过工具完成二维工程图和参数化三维零件的创建、修改、校验与导出。每次变更保留检查点、差异和历史记录，能够检查结果，也能够撤销修改。
   </p>
+  <ul>
+    <li>
+      <strong>工具设计：</strong>71 个带 JSON Schema 的原子操作，schema 按需懒加载，工具发现开销比
+      AutoCAD MCP 少 56% token。
+    </li>
+    <li>
+      <strong>事务化编辑：</strong>每步 checkpoint 并写持久化 journal，跨 session 撤销 3/3（对照
+      0/3），独立 validator 回读校验。
+    </li>
+    <li>
+      <strong>开源 SOTA：</strong>同一标准横评 9 个开源 CAD MCP，AgentCAD 100 分排名第一（次席 93
+      分）。
+    </li>
+    <li>
+      <strong>效率对比：</strong>同 Agent 同模型对照实验中，端到端耗时比手写 ezdxf 快 1.4–3×，比
+      AutoCAD MCP Pro 快 1.7–1.9×。
+    </li>
+  </ul>
   <p>
     这个项目关注怎样把工程软件接进 Agent
-    的工作流：从明确的操作接口，到独立校验、可恢复执行和实时查看，让交付有可复查的依据。
+    的工作流：从明确的操作接口，到独立校验、可恢复执行和实时查看，让交付有可复查的依据。评测方法与原始记录见仓库的
+    <a
+      href='https://github.com/lizaixi01/AgentCAD/blob/main/docs/benchmarks.md'
+      target='_blank'
+      rel='noopener noreferrer'>benchmarks ↗</a
+    >。
   </p>
   <p>
     <a href='/projects/AgentCAD/'>了解 AgentCAD →</a>{' '}·{' '}
@@ -43,6 +69,22 @@ const headings = [
       href='https://github.com/lizaixi01/AgentCAD/releases/latest'
       target='_blank'
       rel='noopener noreferrer'>下载与版本 ↗</a
+    >
+  </p>
+  <h3 id='rsi-math'>RSI Math · Lean 验证的数学 AI</h3>
+  <p>
+    <a href='/projects/RSI-Math/'>RSI Math</a> 让 Agent 生成 Lean 4 形式化证明并交给 kernel
+    验证；证不出的目标会被分解成引理 DAG，子引理并行求证、跨分支复用。我是项目的核心开发者。
+  </p>
+  <ul>
+    <li>定理库收录 1,124 条定理（1,007 条证明、117 条证伪）与 160 条定义，全库可由 Lean kernel 重放。</li>
+    <li>解出 Formal Conjectures 研究级猜想 8/17；miniF2F 234/243。</li>
+    <li>对 25 篇论文的 199 条命题做双人独立 autoformalization，发现 1 处原文计算错误。</li>
+  </ul>
+  <p>
+    <a href='/projects/RSI-Math/'>了解 RSI Math →</a>{' '}·{' '}
+    <a href='https://github.com/dabuliudi/RSI-Math' target='_blank' rel='noopener noreferrer'
+      >代码仓库 ↗</a
     >
   </p>
   <h3 id='mini-agent'>Mini-Agent · 从零动手搭建 Agent</h3>
@@ -68,10 +110,56 @@ const headings = [
     site.experiences.map((experience) => (
       <p>
         <strong>{experience.company}</strong> · {experience.role}
+        {experience.summary && (
+          <>
+            <br />
+            {experience.summary}
+          </>
+        )}
+        {experience.link && (
+          <>
+            {' '}
+            <a href={experience.link} target='_blank' rel='noopener noreferrer'>
+              仓库 ↗
+            </a>
+          </>
+        )}
       </p>
     ))
   }
   <p><a href='/contact/'>与我联系 →</a></p>
+  <h2 id='workflow'>How I Work with AI</h2>
+  <p>
+    日常开发主要在 Claude Code 里完成（累计 380+ 个 session），也常用 Codex、Antigravity 与 Grok
+    Bot。几条固定的习惯：
+  </p>
+  <ul>
+    <li>
+      <strong>目标驱动：</strong>用 /goal 设定可验收的目标，配合 Stop Hook 与 Monitor 长跑，让 Agent
+      在测评集上用爬山算法调优。
+    </li>
+    <li>
+      <strong>Code Review：</strong>常用 /code-review high 与 Agentic
+      Workflow：多维并行审查、对抗式复核，再按文件分派 Agent 修复。
+    </li>
+    <li>
+      <strong>Multi-Agent：</strong>Antigravity Swarm 让 10+ 个 Agent
+      按波次并发、互不通信以防上下文污染；只划定功能边界，不定死角色。
+    </li>
+    <li>
+      <strong>Benchmark：</strong>先搭固定测评集与难负样本，dev / holdout 切分、双随机种子验收，只回传耗时、误差等客观结果。
+    </li>
+  </ul>
+  <h2 id='honors'>Honors &amp; Papers</h2>
+  <ul>
+    {
+      [...site.honors, ...site.papers].map((item) => (
+        <li>
+          {item.title} · <strong>{item.result}</strong>
+        </li>
+      ))
+    }
+  </ul>
   <h2 id='education'>Education</h2>
   <p>
     {site.university} · {site.major} · 本科在读<br />预计毕业：{site.graduation}<br />目前在{

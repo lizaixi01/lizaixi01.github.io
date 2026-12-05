@@ -13,6 +13,6 @@ export const ABOUT_TEXT = [
   ...site.experiences.map((experience) => `${experience.company} · ${experience.role}`),
   site.email
 ].join('\n')
-export const NOW_TEXT = `${featuredProjects.map((project) => project.name).join(' · ')}\n任务协作、CAD 运行时与 Agent 教学实践。`
+export const NOW_TEXT = `${featuredProjects.map((project) => project.name).join(' · ')}\nCAD 运行时、Lean 验证的数学 AI 与 Agent 教学实践。`
 export const README_TEXT =
   'Zaixi Personal Blog\nhelp · ls /blog · ls /projects · cat about · search Agent'
