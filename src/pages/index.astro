@@ -32,7 +32,7 @@ const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data
       </div>
       <div class='flex flex-col items-center gap-y-4'>
         <h1 class='text-3xl font-bold'>{site.nickname} · {site.name}</h1>
-        <p class='text-center text-sm text-muted-foreground'>电子科技大学 · 2029 届本科 · AI for Math & Coding Agents</p>
+        <p class='text-center text-sm text-muted-foreground'>电子科技大学 · 2029 届本科 · Coding Agent · AI for Math / CAD</p>
         <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
           <Label title='成都，中国'><Icon name='location' class='size-5' slot='icon' /></Label>
           <Label title='GitHub' as='a' href={site.github} target='_blank' rel='noopener noreferrer'
@@ -47,29 +47,17 @@ const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data
         <span class='relative flex items-center justify-center'
           ><span class='size-2 rounded-full bg-primary'></span></span
         >
-        <p class='font-medium text-muted-foreground'>寻找基模团队日常实习 · 联系我</p>
+        <p class='font-medium text-muted-foreground'>寻找长期日常实习 · 联系我</p>
       </a>
     </section>
     <div
       id='content'
       class='animate relative z-0 flex w-full min-w-0 max-w-full flex-col gap-y-10 md:w-4/5 lg:w-5/6'
     >
-      <div class='-mt-2'><Terminal /></div>
       <Section title='About'>
-        <p class='text-muted-foreground'>{site.name} · {site.description}</p>
+        <p>我是李在希（Zaixi Li），电子科技大学 2029 届本科生。我关心一个问题：Agent 给出答案或改完代码后，怎么知道它做对了？</p>
         <p class='text-muted-foreground'>{site.introduction}</p>
-        <p class='text-muted-foreground'>
-          我参与开发了 RSI Math，用 Codex 五路并行求解 miniF2F，每题限时 20 分钟，243 道题中有 234 道通过了 Lean 4 内核验证。
-          我还发起了 <a class='underline' href='https://lizaixi01.github.io/paper-audit-desk/'>Paper Audit Desk</a>，和社区一起核对数学论文中的命题与证明。
-        </p>
-        <p class='text-muted-foreground'>我独立开发了 AgentCAD，也在 CAD 和医疗场景做过 Agent 开发实习。</p>
         <Button title='More about me' class='w-fit self-end' href='/about/' variant='ahead' />
-      </Section>
-      <Section title='Blog'>
-        <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
-          {posts.map((post) => <PostPreview {post} />)}
-        </ul>
-        <Button title='More blogs' class='w-fit self-end' href='/blog/' variant='ahead' />
       </Section>
       <Section title='Open Source'>
         {
@@ -84,6 +72,13 @@ const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data
           ))
         }
         <Button title='More projects' class='w-fit self-end' href='/projects/' variant='ahead' />
+      </Section>
+      <div class='-mt-2'><Terminal /></div>
+      <Section title='Blog'>
+        <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
+          {posts.map((post) => <PostPreview {post} />)}
+        </ul>
+        <Button title='More blogs' class='w-fit self-end' href='/blog/' variant='ahead' />
       </Section>
       <Section title='Education'>
         <Card
@@ -132,7 +127,7 @@ const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data
             </p>
           ))
         }
-        <p class='text-muted-foreground'>欢迎交流 Agent、CAD 工具与项目合作。</p>
+        <p class='text-muted-foreground'>欢迎交流 Coding Agent、可验证环境和启发式学习。</p>
         <Button title='Let’s connect' class='w-fit self-end' href='/contact/' variant='ahead' />
       </Section>
       <Section title='站点统计'>

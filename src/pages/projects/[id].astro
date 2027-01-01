@@ -47,6 +47,9 @@ const headings = rendered?.headings ?? [
       )
     }
   </p>
+  {project.id === 'SimpleCADAPI' && (
+    <p>我的合并记录 · <a href="https://github.com/PhySpace/SimpleCADAPI/pull/104">选中几何对象后用自然语言改模</a> · <a href="https://github.com/PhySpace/SimpleCADAPI/pull/107">跨会话撤销</a> · <a href="https://github.com/PhySpace/SimpleCADAPI/pull/95">工程图标注</a></p>
+  )}
   {
     Content ? (
       <Content />

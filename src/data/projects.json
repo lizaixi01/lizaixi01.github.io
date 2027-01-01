@@ -1,5 +1,42 @@
 [
   {
+    "id": "paper-audit-desk",
+    "name": "Paper Audit Desk（PAD）",
+    "url": "https://github.com/lizaixi01/paper-audit-desk",
+    "tech": "Multi-Agent · Lean 4 · GitHub Actions",
+    "status": "发起人 · 核心开发者",
+    "description": "我发起的开源论文审计平台。社区已审 643 篇论文，公示了其中 24 篇的实质性问题（截至 2027 年 1 月 1 日）。",
+    "focus": "如果 Agent 漏掉一个假设，即使证明通过，也可能证明了另一道题。我们让两位贡献者各自用 Agent 把同一段原文写成 Lean 命题，再用 Lean 检查两版是否等价。",
+    "boundary": "命题确定后，贡献者可以提交证明或反例。CI 在断网沙盒中编译，Lean 内核检查证明。形式化陈述是否忠实于原文仍需复核，具体结论和进展见审计台。",
+    "group": "工程项目",
+    "updated": "2027-01-01",
+    "demoUrl": "https://lizaixi01.github.io/paper-audit-desk/"
+  },
+  {
+    "id": "SimpleCADAPI",
+    "name": "SimpleCADAPI",
+    "url": "https://github.com/PhySpace/SimpleCADAPI",
+    "tech": "Coding Agent · CAD · Python",
+    "status": "开源贡献者 · 10 个 PR 已合并",
+    "description": "我参与开发面向 Agent 的 CAD SDK。用户可以选中模型上的面或边，用自然语言让 Agent 改模，多步修改可一次撤销。",
+    "focus": "例如，用户选中一个面，要求修改它的尺寸。编辑器把选中的几何对象和指令一起交给 Coding Agent，用户可以在特征树里查看改动。",
+    "boundary": "我参与了编辑器交互、跨会话撤销和 DXF 工程图标注的开发。标注从模型几何读取尺寸，修改参数后，工程图上的数值也会更新。",
+    "group": "工程项目",
+    "updated": "2027-01-01"
+  },
+  {
+    "id": "battery53",
+    "name": "Battery53",
+    "url": "https://github.com/lizaixi01/battery53",
+    "tech": "启发式学习 · Python · 公式搜索",
+    "status": "开源实验 · 可在 CPU 上复现",
+    "description": "我从 126 种候选组合中选出一行 53 字节的 Python 公式，只用充电末段的两个时长和一段电量估计电池健康度。",
+    "focus": "在 MIT 数据集 23 块电池的 14,170 条记录上，公式的平均绝对百分比误差（MAPE）为 0.309%。在相同记录上复算原论文公开的 10 次神经网络预测，平均为 0.636%。",
+    "boundary": "选取特征和公式时看过各批次结果，因此这是探索性回测。换到充电条件不同的 HUST 数据，直接套用公式的 MAPE 升至 5.04%。53 字节只计公式与系数，特征提取和搜索程序另计。",
+    "group": "工程项目",
+    "updated": "2027-01-01"
+  },
+  {
     "id": "AgentCAD",
     "name": "AgentCAD",
     "url": "https://github.com/lizaixi01/AgentCAD",

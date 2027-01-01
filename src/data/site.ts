@@ -22,8 +22,8 @@ export const site = {
   englishName: 'Zaixi Li',
   nickname: 'Zaixi',
   description: '电子科技大学 · 电子信息科学与技术 · 2029 届本科',
-  introduction: '正在寻找基模团队的日常实习机会，关注大模型后训练、强化学习、数学推理和 Agent。',
-  englishIntroduction: 'I’m looking for an internship on a foundation model team, with a focus on post-training, RL, mathematical reasoning and agents.',
+  introduction: '正在寻找 Coding Agent、Agent 工程、可验证环境与沙盒、Benchmark 评测方向的长期日常实习，欢迎基模团队的应用组、环境组和其他 AI 团队联系我。',
+  englishIntroduction: 'I’m looking for a long-term internship building coding agents, verifiable environments, sandboxes or benchmarks.',
   email: 'lizaixi01@gmail.com',
   github: 'https://github.com/lizaixi01',
   university: '电子科技大学',
@@ -35,7 +35,7 @@ export const site = {
       company: '杭州伏羲空间智能科技',
       role: 'AI + CAD · Agent 工程师实习生（2026.11 – 至今）',
       summary:
-        '参与公司开源的 Agent-native CAD SDK SimpleCADAPI：工程图参数化标注、GUI 建模交互（Human Interface）、基于拾取的自然语言改模（AI Native）与撤销栈。',
+        '参与 SimpleCADAPI 开发，已合并 10 个 PR，涉及自然语言改模、工程图参数化标注和跨会话撤销。',
       link: 'https://github.com/PhySpace/SimpleCADAPI'
     },
     {

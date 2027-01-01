@@ -1,5 +1,4 @@
 ---
-import provenance from '@/data/provenance.json'
 import { projects, site } from '@/data/site'
 
 import PageLayout from '@/layouts/CommonPage.astro'
@@ -26,9 +25,9 @@ const list = (group: string) =>
 ---
 
 <PageLayout title='Projects' {headings}>
-  <p>我的公开项目，围绕 Agent 工程、CAD 工具和交互式学习展开，也保留早期游戏与视觉原型。</p>
+  <p>我发起和参与的开源项目，涵盖数学论文审计、CAD 智能体、启发式学习和 Agent 工程。</p>
   <p><a href={site.github} target='_blank' rel='noopener noreferrer'>GitHub · lizaixi01 ↗</a></p>
-  <p class='text-sm'>已收录 {projects.length} 个公开项目 · 资料核对：{provenance.reviewed}</p>
+  <p class='text-sm'>已收录 {projects.length} 个公开项目</p>
   <h2 id='open-source'>Open Source</h2>
   <ProjectSection project={list('工程项目')} />
   <h2 id='experiments'>Experiments</h2>
