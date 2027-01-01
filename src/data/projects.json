@@ -18,7 +18,7 @@
     "url": "https://github.com/PhySpace/SimpleCADAPI",
     "tech": "Coding Agent · CAD · Python",
     "status": "开源贡献者 · 10 个 PR 已合并",
-    "description": "我参与开发面向 Agent 的 CAD SDK。用户可以选中模型上的面或边，用自然语言让 Agent 改模，多步修改可一次撤销。",
+    "description": "这是我在伏羲空间智能实习期间参与开发的公司开源项目，面向 Coding Agent 提供 CAD 建模工具。用户可以选中模型上的面或边，用自然语言让 Agent 改模，多步修改可一次撤销。",
     "focus": "例如，用户选中一个面，要求修改它的尺寸。编辑器把选中的几何对象和指令一起交给 Coding Agent，用户可以在特征树里查看改动。",
     "boundary": "我参与了编辑器交互、跨会话撤销和 DXF 工程图标注的开发。标注从模型几何读取尺寸，修改参数后，工程图上的数值也会更新。",
     "group": "工程项目",

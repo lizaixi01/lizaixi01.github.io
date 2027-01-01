@@ -1,152 +1,55 @@
 ---
 import { Image } from 'astro:assets'
-import { getCollection } from 'astro:content'
-import { featuredProjects, projects, site } from '@/data/site'
-
-import { PostPreview } from 'astro-pure/components/pages'
-import { Button, Card, Icon, Label } from 'astro-pure/user'
+import { site } from '@/data/site'
 import PageLayout from '@/layouts/BaseLayout.astro'
-import LinkCard from '@/components/home/LinkCard.astro'
-import Section from '@/components/home/Section.astro'
-import SkillLayout from '@/components/home/SkillLayout.astro'
-import Terminal from '@/components/terminal/Terminal.astro'
 import avatar from '@/assets/avatar.webp'
-
-const posts = (await getCollection('blog')).sort((a, b) => a.data.order - b.data.order)
 ---
 
-<PageLayout meta={{ title: 'Home', description: site.introduction }} highlightColor='#659EB9'>
-  <main id='main' class='flex w-full flex-col items-center'>
-    <section
-      class='animate mb-10 flex flex-col items-center gap-y-7 relative z-50'
-      id='content-header'
-    >
-      <div class='relative'>
-        <Image
-          src={avatar}
-          alt='Zaixi 在雪山前的旅行照片'
-          class='h-28 w-28 object-cover rounded-full border p-1'
-          loading='eager'
-          fetchpriority='high'
-        />
+<PageLayout meta={{ title: '李在希 · Zaixi Li', description: site.introduction }} highlightColor='#659EB9'>
+  <main id='main' class='relative mx-auto max-w-2xl'>
+    <div class='flex items-center gap-5'>
+      <Image src={avatar} alt='' class='h-20 w-20 rounded-full object-cover' loading='eager' fetchpriority='high' />
+      <div>
+        <h1 class='text-2xl font-bold sm:text-3xl'>李在希 <span class='font-normal text-muted-foreground'>Zaixi Li</span></h1>
+        <p class='mt-1 text-sm text-muted-foreground'>电子科技大学 · 2029 届 · 大二在读</p>
       </div>
-      <div class='flex flex-col items-center gap-y-4'>
-        <h1 class='text-3xl font-bold'>{site.nickname} · {site.name}</h1>
-        <p class='text-center text-sm text-muted-foreground'>电子科技大学 · 2029 届本科 · Coding Agent · AI for Math / CAD</p>
-        <div class='flex flex-wrap justify-center gap-x-7 gap-y-3'>
-          <Label title='成都，中国'><Icon name='location' class='size-5' slot='icon' /></Label>
-          <Label title='GitHub' as='a' href={site.github} target='_blank' rel='noopener noreferrer'
-            ><Icon name='github' class='size-5' slot='icon' /></Label
-          >
-        </div>
-      </div>
-      <a
-        href='/contact/'
-        class='flex flex-row items-center gap-x-3 rounded-full border bg-background px-4 py-2 text-sm shadow-sm transition-shadow hover:shadow-md'
-      >
-        <span class='relative flex items-center justify-center'
-          ><span class='size-2 rounded-full bg-primary'></span></span
-        >
-        <p class='font-medium text-muted-foreground'>寻找长期日常实习 · 联系我</p>
-      </a>
+    </div>
+    <p class='intro'>Hi，我喜欢做 Agent 和开源项目。{site.introduction}</p>
+    <nav aria-label='个人链接' class='flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium'>
+      <a href={'mailto:' + site.email}>{site.email}</a>
+      <a href={site.github}>GitHub ↗</a>
+      <a href='/about/'>关于我</a>
+    </nav>
+    <section>
+      <h2 class='text-sm font-medium text-muted-foreground'>最近在做</h2>
+      <article>
+        <h3><a href='/projects/paper-audit-desk/'>Paper Audit Desk</a></h3>
+        <p>我发起了一个用 AI 和 Lean 4 审计数学论文的开源社区。我们已审 600 多篇，公示了 24 篇论文中的实质性问题，包括 CQL（NeurIPS 2020）和 TRADES（ICML 2019）。</p>
+      </article>
+      <article>
+        <h3><a href='/projects/SimpleCADAPI/'>SimpleCADAPI</a></h3>
+        <p>我在伏羲空间智能实习时参与开发的公司开源项目。选中模型上的面或边，说出想怎么改，Coding Agent 就能动手改模。</p>
+      </article>
+      <article>
+        <h3><a href='/projects/battery53/'>Heuristic Learning · Battery53</a></h3>
+        <p>我用 Agent 搜索公式，用 53 字节的 Python 代码估计电池健康度。在 MIT 数据集回测中，平均绝对百分比误差比原论文的神经网络低了 51%。</p>
+      </article>
     </section>
-    <div
-      id='content'
-      class='animate relative z-0 flex w-full min-w-0 max-w-full flex-col gap-y-10 md:w-4/5 lg:w-5/6'
-    >
-      <Section title='About'>
-        <p>我是李在希（Zaixi Li），电子科技大学 2029 届本科生。我关心一个问题：Agent 给出答案或改完代码后，怎么知道它做对了？</p>
-        <p class='text-muted-foreground'>{site.introduction}</p>
-        <Button title='More about me' class='w-fit self-end' href='/about/' variant='ahead' />
-      </Section>
-      <Section title='Open Source'>
-        {
-          featuredProjects.map((project) => (
-            <LinkCard
-              heading={project.name}
-              subheading={project.description}
-              date={project.tech}
-              href={`/projects/${project.id}/`}
-              target='_self'
-            />
-          ))
-        }
-        <Button title='More projects' class='w-fit self-end' href='/projects/' variant='ahead' />
-      </Section>
-      <div class='-mt-2'><Terminal /></div>
-      <Section title='Blog'>
-        <ul class='flex flex-col gap-y-1.5 sm:gap-y-2'>
-          {posts.map((post) => <PostPreview {post} />)}
-        </ul>
-        <Button title='More blogs' class='w-fit self-end' href='/blog/' variant='ahead' />
-      </Section>
-      <Section title='Education'>
-        <Card
-          as='div'
-          heading={site.university}
-          subheading={`本科 · ${site.major}`}
-          date={`预计毕业：${site.graduation}`}
-        />
-      </Section>
-      <Section title='Honors'>
-        {
-          [...site.honors, ...site.papers].map((item) => (
-            <p class='text-muted-foreground'>
-              {item.title} · <span class='font-medium text-foreground'>{item.result}</span>
-            </p>
-          ))
-        }
-      </Section>
-      <Section title='Skills'>
-        <SkillLayout
-          title='Languages'
-          skills={['TypeScript', 'JavaScript', 'Python', 'C++', 'Verilog']}
-        />
-        <SkillLayout
-          title='Engineering'
-          skills={['Node.js', 'Electron', 'FastAPI', 'FreeCAD', 'Unreal Engine', 'VS Code', 'Git']}
-        />
-        <SkillLayout
-          title='AI Tools'
-          skills={['Claude Code', 'Codex', 'Antigravity', 'Grok Bot']}
-        />
-        <SkillLayout
-          title='Workflow'
-          skills={['/goal', 'Code Review', 'Agentic Workflow', 'Swarm', 'Benchmark']}
-        />
-        <SkillLayout
-          title='AI & Agent'
-          skills={['Agent Harness', 'Multi-Agent', 'MCP', 'Lean 4', 'Context', 'Memory']}
-        />
-      </Section>
-      <Section title='Contact'>
-        {
-          site.experiences.map((experience) => (
-            <p class='text-muted-foreground'>
-              {experience.company} · {experience.role}
-            </p>
-          ))
-        }
-        <p class='text-muted-foreground'>欢迎交流 Coding Agent、可验证环境和启发式学习。</p>
-        <Button title='Let’s connect' class='w-fit self-end' href='/contact/' variant='ahead' />
-      </Section>
-      <Section title='站点统计'>
-        <div class='grid grid-cols-2 gap-3'>
-          {
-            [
-              { label: '文章', value: posts.length },
-              { label: '项目', value: projects.length }
-            ].map((item) => (
-              <div class='rounded-xl border bg-muted/30 px-4 py-3 text-center'>
-                <>
-                  <div class='text-2xl font-medium tabular-nums'>{item.value}</div>
-                  <div class='mt-1 text-xs text-muted-foreground'>{item.label}</div>
-                </>
-              </div>
-            ))
-          }
-        </div>
-      </Section>
+    <div class='flex gap-6 text-sm font-medium'>
+      <a href='/projects/'>更多项目 →</a>
+      <a href='/blog/'>读博客 →</a>
     </div>
   </main>
 </PageLayout>
+
+<style>
+  main { padding: 1.5rem 0 3rem; }
+  .intro { margin: 1.4rem 0 .8rem; line-height: 1.8; }
+  section { margin: 2.3rem 0 1.4rem; }
+  article { padding: 1rem 0; }
+  article + article { border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); }
+  h3 { font-size: 1.15rem; font-weight: 650; }
+  h3 a::after { content: ' →'; opacity: .5; }
+  article p { margin-top: .3rem; line-height: 1.75; font-size: .96rem; }
+  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: .25em; }
+</style>

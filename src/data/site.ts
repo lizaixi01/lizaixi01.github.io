@@ -22,7 +22,7 @@ export const site = {
   englishName: 'Zaixi Li',
   nickname: 'Zaixi',
   description: '电子科技大学 · 电子信息科学与技术 · 2029 届本科',
-  introduction: '正在寻找 Coding Agent、Agent 工程、可验证环境与沙盒、Benchmark 评测方向的长期日常实习，欢迎基模团队的应用组、环境组和其他 AI 团队联系我。',
+  introduction: '最近在找实习，想去基模团队做 Agent、可验证环境、Agent Harness 或评测。欢迎联系我！',
   englishIntroduction: 'I’m looking for a long-term internship building coding agents, verifiable environments, sandboxes or benchmarks.',
   email: 'lizaixi01@gmail.com',
   github: 'https://github.com/lizaixi01',
