@@ -48,7 +48,6 @@ export const site = {
   honors: [
     { title: '2026 年华为 CANN 挑战赛 · 全国总决赛', result: '二等奖' },
     { title: '2026 年华为 CANN 挑战赛 · 西南赛区决赛（32 支队伍）', result: '一等奖 · 第一名' },
-    { title: '电子科技大学 · 电子信息科学与技术专业成绩', result: '年级前 10%' }
   ],
   papers: [
     { title: 'CVPR 2027 · DrawScore：用工程三视图评估 AI 生成的 CAD 模型（共同作者）', result: '在投' },
